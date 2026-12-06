@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAWÉRA | Beautiful Things, Beautiful You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#fcf8f4;
+  --pink:#ead8d2;
+  --rose:#b98278;
+  --dark:#44332e;
+  --muted:#8c7770;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+.container{width:86%;max-width:1250px;margin:auto}
+.announcement{
+ background:var(--dark);color:white;text-align:center;
+ padding:10px;font-size:11px;letter-spacing:2px
+}
+header{
+ background:var(--cream);position:sticky;top:0;z-index:20;
+ border-bottom:1px solid #eee4de
+}
+.header-inner{
+ width:86%;max-width:1250px;margin:auto;height:85px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.logo{font:600 32px 'Playfair Display';letter-spacing:4px}
+.logo span{color:var(--rose)}
+nav{display:flex;gap:28px}
+nav a{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:var(--rose)}
+.header-actions{display:flex;align-items:center;gap:18px}
+.icon-btn{background:none;border:0;color:var(--dark);font-size:20px}
+.cart-count{
+ display:inline-flex;background:var(--rose);color:white;
+ border-radius:50%;width:19px;height:19px;font-size:11px;
+ align-items:center;justify-content:center;vertical-align:top
+}
+.menu-btn{display:none}
+.hero{
+ min-height:570px;display:grid;grid-template-columns:1fr 1fr;
+ background:#eee0d9
+}
+.hero-content{
+ padding:80px 12%;display:flex;flex-direction:column;
+ justify-content:center;align-items:flex-start
+}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:700}
+.hero h1{
+ font:500 clamp(45px,5.5vw,72px)/1.12 'Playfair Display';
+ margin:22px 0;color:#44332e
+}
+.hero p:not(.eyebrow){color:#796760;line-height:1.9;font-size:14px;max-width:390px}
+.primary-btn{
+ display:inline-block;background:var(--dark);color:white;
+ border:1px solid var(--dark);padding:15px 27px;
+ font-size:11px;letter-spacing:2px;text-transform:uppercase;
+ transition:.3s
+}
+.primary-btn:hover{background:var(--rose);border-color:var(--rose)}
+.hero .primary-btn{margin-top:28px}
+.hero-image{min-height:570px}
+.hero-image img{height:100%}
+.intro{text-align:center;padding:85px 15px 65px}
+.intro h2,.section-heading h2{
+ font:500 clamp(30px,4vw,43px) 'Playfair Display';margin:15px 0
+}
+.intro p:last-child{font-size:13px;color:var(--muted)}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+ padding-bottom:90px
+}
+.category{position:relative;height:350px;overflow:hidden;background:var(--pink)}
+.category img{height:100%;transition:.5s}
+.category:hover img{transform:scale(1.07)}
+.category:after{
+ content:"";position:absolute;inset:40% 0 0;
+ background:linear-gradient(transparent,rgba(0,0,0,.6))
+}
+.category-info{position:absolute;bottom:25px;left:22px;color:white;z-index:2}
+.category-info h3{font:500 28px 'Playfair Display';margin-bottom:7px}
+.category-info a{font-size:11px;letter-spacing:1px;border-bottom:1px solid white;padding-bottom:4px}
+.products-section{background:#f4ebe6;padding:85px 0}
+.section-heading{text-align:center}
+.section-heading>p:last-child{font-size:13px;color:var(--muted)}
+.toolbar{
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px;margin:40px 0 28px
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter{
+ padding:10px 19px;background:transparent;border:1px solid #cbb6ad;
+ color:var(--dark);font-size:11px;letter-spacing:1px
+}
+.filter.active,.filter:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.search-box input{
+ border:1px solid #d8c7bf;background:var(--cream);
+ padding:11px 14px;width:210px;outline:none;font-size:12px
+}
+.product-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:24px
+}
+.product-card{background:var(--cream);position:relative;padding-bottom:18px}
+.product-image{height:300px;position:relative;overflow:hidden;background:#eaded7}
+.product-image img{height:100%;transition:.4s}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.tag{
+ position:absolute;top:13px;left:13px;background:white;
+ padding:7px 11px;font-size:9px;letter-spacing:1px
+}
+.quick-view{
+ position:absolute;bottom:0;left:0;width:100%;border:0;
+ padding:12px;background:rgba(68,51,46,.9);color:white;
+ font-size:10px;letter-spacing:1px;transform:translateY(100%);
+ transition:.3s
+}
+.product-card:hover .quick-view{transform:translateY(0)}
+.product-info{padding:15px 14px}
+.product-info small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.product-info h3{font:500 19px 'Playfair Display';margin:8px 0}
+.price{font-size:13px;color:var(--rose);font-weight:700}
+.add-btn{
+ margin-top:13px;width:100%;padding:11px;
+ background:transparent;border:1px solid var(--rose);
+ color:var(--dark);font-size:10px;letter-spacing:1px
+}
+.add-btn:hover{background:var(--rose);color:white}
+.no-results{grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)}
+.story{
+ display:grid;grid-template-columns:1fr 1fr;
+ background:#e9d9d1;min-height:480px
+}
+.story img{height:100%;min-height:480px}
+.story-content{padding:80px 12%;display:flex;flex-direction:column;justify-content:center}
+.story-content h2{font:500 42px 'Playfair Display';margin:20px 0}
+.story-content p{font-size:13px;line-height:2;color:#796760}
+.story-content .primary-btn{align-self:flex-start;margin-top:25px}
+.benefits{
+ padding:65px 7%;display:grid;grid-template-columns:repeat(3,1fr);
+ gap:25px;text-align:center
+}
+.benefit{padding:20px}
+.benefit .symbol{font-size:27px;margin-bottom:15px}
+.benefit h3{font:500 21px 'Playfair Display';margin-bottom:9px}
+.benefit p{font-size:12px;color:var(--muted);line-height:1.7}
+.newsletter{text-align:center;background:#f1e5df;padding:75px 15px}
+.newsletter h2{font:500 36px 'Playfair Display';margin:15px}
+.newsletter p{font-size:13px;color:var(--muted);margin-bottom:24px}
+.newsletter form{display:flex;justify-content:center;max-width:450px;margin:auto}
+.newsletter input{padding:15px;border:1px solid #d3c0b7;background:white;flex:1;min-width:0;outline:none}
+.newsletter button{background:var(--dark);color:white;border:0;padding:0 22px;font-size:11px;letter-spacing:1px}
+footer{background:var(--dark);color:white;padding:60px 7% 25px}
+.footer-grid{
+ max-width:1200px;margin:auto;display:grid;
+ grid-template-columns:2fr 1fr 1fr;gap:45px
+}
+.footer-logo{font:600 30px 'Playfair Display';letter-spacing:4px}
+.footer-logo span{color:#d9aaa0}
+footer p{font-size:12px;color:#d8c7c0;line-height:1.9;margin-top:15px}
+footer h3{font:20px 'Playfair Display';margin-bottom:18px}
+.footer-links{display:flex;flex-direction:column;gap:13px;font-size:12px;color:#e4d5ce}
+.footer-links a:hover{color:#d9aaa0}
+.copyright{
+ text-align:center;border-top:1px solid #6d5a53;
+ margin-top:45px;padding-top:22px;font-size:11px;color:#cbbab2
+}
+
+/* Cart drawer */
+.overlay{
+ display:none;position:fixed;inset:0;background:#0007;z-index:40
+}
+.overlay.show{display:block}
+.cart-drawer{
+ position:fixed;right:-450px;top:0;width:410px;max-width:100%;
+ height:100vh;background:var(--cream);z-index:50;
+ padding:25px;transition:.35s;overflow-y:auto
+}
+.cart-drawer.show{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:18px}
+.cart-header h2{font:25px 'Playfair Display'}
+.close-btn{background:none;border:0;font-size:25px}
+.cart-item{display:flex;gap:13px;padding:18px 0;border-bottom:1px solid #e5d9d3}
+.cart-item img{width:80px;height:95px}
+.cart-details{flex:1}
+.cart-details h4{font:17px 'Playfair Display'}
+.cart-details p{font-size:12px;color:var(--rose);margin:8px 0}
+.quantity{display:flex;align-items:center;gap:12px}
+.quantity button{width:24px;height:24px;border:1px solid #ddd;background:white}
+.remove-btn{border:0;background:none;color:#a66b63;font-size:11px;margin-top:8px}
+.cart-footer{margin-top:25px}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:20px}
+.checkout-btn{width:100%;padding:15px;background:var(--dark);color:white;border:0;font-size:11px;letter-spacing:1px}
+.empty-cart{text-align:center;padding:50px 0;color:var(--muted);font-size:13px}
+
+/* Product modal */
+.modal{
+ display:none;position:fixed;inset:0;background:#0009;z-index:60;
+ align-items:center;justify-content:center;padding:20px
+}
+.modal.show{display:flex}
+.modal-content{
+ background:var(--cream);max-width:750px;width:100%;
+ display:grid;grid-template-columns:1fr 1fr;position:relative
+}
+.modal-content img{height:100%;min-height:350px}
+.modal-info{padding:45px 30px;display:flex;flex-direction:column;justify-content:center}
+.modal-info h2{font:30px 'Playfair Display';margin:12px 0}
+.modal-info p{font-size:13px;line-height:1.8;color:var(--muted)}
+.modal-info .price{margin:18px 0}
+.modal-close{position:absolute;right:12px;top:10px;border:0;background:white;width:30px;height:30px;font-size:20px}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);
+ background:var(--dark);color:white;padding:14px 25px;font-size:12px;
+ z-index:100;transition:.3s
+}
+.toast.show{transform:translate(-50%,0)}
+
+@media(max-width:900px){
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .category{height:320px}
+ nav{gap:14px}
+}
+@media(max-width:650px){
+ .container,.header-inner{width:91%}
+ .header-inner{height:72px}
+ .logo{font-size:25px}
+ nav{
+  display:none;position:absolute;top:72px;left:0;width:100%;
+  background:var(--cream);padding:25px;flex-direction:column;
+  text-align:center;border-top:1px solid #eee;gap:22px
+ }
+ nav.open{display:flex}
+ .menu-btn{display:block}
+ .hero{grid-template-columns:1fr}
+ .hero-content{padding:65px 8%}
+ .hero-image{height:350px;min-height:350px}
+ .hero h1{font-size:48px}
+ .intro{padding:65px 15px 45px}
+ .categories{gap:12px;padding-bottom:60px}
+ .category{height:240px}
+ .category-info{left:13px;bottom:18px}
+ .category-info h3{font-size:22px}
+ .products-section{padding:65px 0}
+ .toolbar{justify-content:center}
+ .filters{justify-content:center}
+ .search-box input{width:100%}
+ .product-grid{gap:12px}
+ .product-image{height:220px}
+ .product-info{padding:12px 9px}
+ .product-info h3{font-size:16px}
+ .story{grid-template-columns:1fr}
+ .story img{min-height:330px;height:330px}
+ .story-content{padding:55px 8%}
+ .story-content h2{font-size:35px}
+ .benefits{grid-template-columns:1fr;gap:10px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:35px}
+ .footer-grid>div:first-child{grid-column:1/-1}
+ .modal-content{grid-template-columns:1fr;max-height:90vh;overflow:auto}
+ .modal-content img{height:240px;min-height:240px}
+ .modal-info{padding:25px}
+}
+@media(max-width:390px){
+ .product-grid{grid-template-columns:1fr 1fr}
+ .product-image{height:180px}
+ .categories{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+WELCOME TO SAWÉRA — BEAUTY IN EVERY DETAIL
+</div>
+
+<header>
+<div class="header-inner">
+<a href="#home" class="logo">SAWÉRA<span>.</span></a>
+
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#categories">Collections</a>
+<a href="#shop">Shop</a>
+<a href="#about">Our Story</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="header-actions">
+<button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+<button class="icon-btn" onclick="openCart()" aria-label="Shopping cart">
+♧ <span class="cart-count" id="cartCount">0</span>
+</button>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="eyebrow">THE ART OF EVERYDAY ELEGANCE</p>
+<h1>Beauty in<br>Every Little<br>Detail.</h1>
+<p>Discover timeless fashion, elegant accessories and beautiful pieces that make every moment special.</p>
+<a href="#shop" class="primary-btn">Explore Collection →</a>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200" alt="Fashion collection">
+</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+<p class="eyebrow">WELCOME TO SAWÉRA</p>
+<h2>Where Style Meets Elegance</h2>
+<p>Thoughtfully selected pieces to express your unique beauty.</p>
+</section>
+
+<!-- CATEGORIES -->
+<section class="container categories" id="categories">
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700" alt="Bags">
+<div class="category-info">
+<h3>Bags</h3>
+<a href="#shop" onclick="selectCategory('Bags')">SHOP NOW →</a>
+</div>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=700" alt="Abayas">
+<div class="category-info">
+<h3>Abayas</h3>
+<a href="#shop" onclick="selectCategory('Abayas')">SHOP NOW →</a>
+</div>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700" alt="Watches">
+<div class="category-info">
+<h3>Watches</h3>
+<a href="#shop" onclick="selectCategory('Watches')">SHOP NOW →</a>
+</div>
+</div>
+
+<div class="category">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700" alt="Rings">
+<div class="category-info">
+<h3>Rings</h3>
+<a href="#shop" onclick="selectCategory('Rings')">SHOP NOW →</a>
+</div>
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="shop">
+<div class="container">
+
+<div class="section-heading">
+<p class="eyebrow">OUR FAVOURITES</p>
+<h2>Discover Our Collection</h2>
+<p>Find your next favourite piece.</p>
+</div>
+
+<div class="toolbar">
+<div class="filters">
+<button class="filter active" onclick="selectCategory('All')">All</button>
+<button class="filter" onclick="selectCategory('Bags')">Bags</button>
+<button class="filter" onclick="selectCategory('Abayas')">Abayas</button>
+<button class="filter" onclick="selectCategory('Watches')">Watches</button>
+<button class="filter" onclick="selectCategory('Rings')">Rings</button>
+</div>
+<div class="search-box">
+<input type="search" id="search" placeholder="Search products..." oninput="renderProducts()">
+</div>
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+</div>
+</section>
+
+<!-- OUR STORY -->
+<section class="story" id="about">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000" alt="Elegant fashion">
+<div class="story-content">
+<p class="eyebrow">A LITTLE ABOUT US</p>
+<h2>Style Is A Way To Express Yourself.</h2>
+<p>At SAWÉRA, we believe that elegance lives in the little details. From beautiful bags and graceful abayas to timeless watches and delicate rings, every collection is chosen to help you feel confident and beautiful.</p>
+<a href="#shop" class="primary-btn">Discover SAWÉRA →</a>
+</div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+<div class="benefit">
+<div class="symbol">✧</div>
+<h3>Beautiful Collections</h3>
+<p>Discover stylish pieces for every occasion.</p>
+</div>
+<div class="benefit">
+<div class="symbol">♡</div>
+<h3>Made With Love</h3>
+<p>Every selection reflects our love for elegance.</p>
+</div>
+<div class="benefit">
+<div class="symbol">✉</div>
+<h3>Easy Ordering</h3>
+<p>Contact us directly to place your order.</p>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+<p class="eyebrow">STAY CONNECTED</p>
+<h2>A Little More SAWÉRA</h2>
+<p>Be the first to discover new arrivals and special collections.</p>
+<form id="newsletterForm">
+<input type="email" id="email" placeholder="Your email address" required>
+<button type="submit">SUBSCRIBE</button>
+</form>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+<div class="footer-grid">
+<div>
+<div class="footer-logo">SAWÉRA<span>.</span></div>
+<p>Beauty in every detail. Discover beautiful fashion, elegant accessories and timeless style with SAWÉRA.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#shop">Shop Collection</a>
+<a href="#about">About Us</a>
+<a href="#categories">Categories</a>
+</div>
+</div>
+<div>
+<h3>Contact Us</h3>
+<div class="footer-links">
+<a href="https://wa.me/923001234567" target="_blank">WhatsApp</a>
+<a href="mailto:your-email@example.com">Email Us</a>
+<a href="#shop">Shop Online</a>
+</div>
+</div>
+</div>
+<div class="copyright">© 2026 SAWÉRA. All Rights Reserved.</div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-drawer" id="cartDrawer">
+<div class="cart-header">
+<h2>Your Shopping Bag</h2>
+<button class="close-btn" onclick="closeCart()">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="cart-footer">
+<div class="cart-total">
+<span>Total</span>
+<span id="cartTotal">Rs. 0</span>
+</div>
+<button class="checkout-btn" onclick="checkout()">ORDER VIA WHATSAPP →</button>
+</div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">×</button>
+<img id="modalImage" src="" alt="Product">
+<div class="modal-info">
+<p class="eyebrow" id="modalCategory"></p>
+<h2 id="modalName"></h2>
+<p id="modalDescription">A beautiful addition to your collection. Contact us for product details and availability.</p>
+<div class="price" id="modalPrice"></div>
+<button class="primary-btn" id="modalAdd">ADD TO BAG</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast">Added to your shopping bag!</div>
+
+<script>
+
+// EDIT YOUR PRODUCTS HERE
+const products=[
+{
+ id:1,name:"Classic Everyday Handbag",category:"Bags",
+ price:3500,tag:"BESTSELLER",
+ image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
+},
+{
+ id:2,name:"Elegant Shoulder Bag",category:"Bags",
+ price:2800,tag:"NEW",
+ image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700"
+},
+{
+ id:3,name:"Luxury Mini Handbag",category:"Bags",
+ price:4200,tag:"",
+ image:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=700"
+},
+{
+ id:4,name:"Classic Black Abaya",category:"Abayas",
+ price:4500,tag:"POPULAR",
+ image:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=700"
+},
+{
+ id:5,name:"Elegant Modest Wear",category:"Abayas",
+ price:5200,tag:"NEW",
+ image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=700"
+},
+{
+ id:6,name:"Premium Wrist Watch",category:"Watches",
+ price:3800,tag:"",
+ image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700"
+},
+{
+ id:7,name:"Classic Golden Watch",category:"Watches",
+ price:4200,tag:"BESTSELLER",
+ image:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700"
+},
+{
+ id:8,name:"Elegant Pearl Ring",category:"Rings",
+ price:1500,tag:"NEW",
+ image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700"
+},
+{
+ id:9,name:"Golden Minimal Ring",category:"Rings",
+ price:1200,tag:"",
+ image:"https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=700"
+},
+{
+ id:10,name:"Luxury Statement Ring",category:"Rings",
+ price:1900,tag:"",
+ image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700"
+},
+{
+ id:11,name:"Chic Everyday Bag",category:"Bags",
+ price:3200,tag:"",
+ image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700"
+},
+{
+ id:12,name:"Elegant Fashion Watch",category:"Watches",
+ price:3000,tag:"",
+ image:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700"
+}
+];
+
+let cart=JSON.parse(localStorage.getItem("saweraCart")||"[]");
+let currentCategory="All";
+
+const grid=document.getElementById("productGrid");
+
+function money(amount){
+ return "Rs. "+amount.toLocaleString("en-PK");
+}
+
+function renderProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+
+ const filtered=products.filter(p=>{
+  const categoryMatch=currentCategory==="All"||p.category===currentCategory;
+  const searchMatch=p.name.toLowerCase().includes(search);
+  return categoryMatch&&searchMatch;
+ });
+
+ if(!filtered.length){
+  grid.innerHTML='<div class="no-results">No products found. Try another search.</div>';
+  return;
+ }
+
+ grid.innerHTML=filtered.map(p=>`
+ <article class="product-card">
+  <div class="product-image">
+   <img src="${p.image}" alt="${p.name}" loading="lazy">
+   ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+   <button class="quick-view" onclick="openModal(${p.id})">QUICK VIEW</button>
+  </div>
+  <div class="product-info">
+   <small>${p.category.toUpperCase()}</small>
+   <h3>${p.name}</h3>
+   <div class="price">${money(p.price)}</div>
+   <button class="add-btn" onclick="addToCart(${p.id})">ADD TO BAG +</button>
+  </div>
+ </article>
+ `).join("");
+}
+
+function selectCategory(category){
+ currentCategory=category;
+ document.querySelectorAll(".filter").forEach(b=>{
+  b.classList.toggle("active",b.textContent.trim()===category);
+ });
+ renderProducts();
+}
+
+function saveCart(){
+ localStorage.setItem("saweraCart",JSON.stringify(cart));
+ updateCart();
+}
+
+function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ const existing=cart.find(p=>p.id===id);
+
+ if(existing)existing.quantity++;
+ else cart.push({...product,quantity:1});
+
+ saveCart();
+ showToast("Added to your shopping bag!");
+}
+
+function updateCart(){
+ const count=cart.reduce((sum,p)=>sum+p.quantity,0);
+ document.getElementById("cartCount").textContent=count;
+
+ const items=document.getElementById("cartItems");
+
+ if(!cart.length){
+  items.innerHTML='<div class="empty-cart">Your shopping bag is empty.<br><br>Discover something beautiful!</div>';
+ }else{
+  items.innerHTML=cart.map(p=>`
+   <div class="cart-item">
+    <img src="${p.image}" alt="${p.name}">
+    <div class="cart-details">
+     <h4>${p.name}</h4>
+     <p>${money(p.price)}</p>
+     <div class="quantity">
+      <button onclick="changeQuantity(${p.id},-1)">−</button>
+      <span>${p.quantity}</span>
+      <button onclick="changeQuantity(${p.id},1)">+</button>
+     </div>
+     <button class="remove-btn" onclick="removeItem(${p.id})">REMOVE</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ const total=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+ document.getElementById("cartTotal").textContent=money(total);
+}
+
+function changeQuantity(id,change){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.quantity+=change;
+ if(item.quantity<=0)removeItem(id);
+ else saveCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ saveCart();
+}
+
+function openCart(){
+ document.getElementById("cartDrawer").classList.add("show");
+ document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart(){
+ document.getElementById("cartDrawer").classList.remove("show");
+ document.getElementById("overlay").classList.remove("show");
+}
+
+function openModal(id){
+ const p=products.find(p=>p.id===id);
+ document.getElementById("modalImage").src=p.image;
+ document.getElementById("modalName").textContent=p.name;
+ document.getElementById("modalCategory").textContent=p.category;
+ document.getElementById("modalPrice").textContent=money(p.price);
+ document.getElementById("modalAdd").onclick=()=>{
+  addToCart(id);
+  closeModal();
+ };
+ document.getElementById("productModal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("productModal").classList.remove("show");
+}
+
+function checkout(){
+ if(!cart.length){
+  showToast("Your shopping bag is empty!");
+  return;
+ }
+
+ // Replace this with your own WhatsApp number
+ const whatsappNumber="923001234567";
+
+ let message="Hello SAWÉRA! I would like to place an order:\n\n";
+
+ cart.forEach(p=>{
+  message+=p.name+" x "+p.quantity+
+  " = "+money(p.price*p.quantity)+"\n";
+ });
+
+ const total=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+
+ message+="\nTotal: "+money(total);
+ message+="\n\nPlease share the order confirmation and delivery details.";
+
+ window.open(
+  "https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
+  "_blank"
+ );
+}
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("open");
+}
+
+document.querySelectorAll("#nav a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("open");
+ });
+});
+
+document.getElementById("newsletterForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ showToast("Thank you for joining SAWÉRA!");
+ e.target.reset();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeModal();
+  closeCart();
+ }
+});
+
+renderProducts();
+updateCart();
+
+</script>
+</body>
+</html>
